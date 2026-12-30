@@ -24,18 +24,18 @@
     id: "c01", worldId: "village", kind: "story", title: "Say hello out loud", minutes: 4,
     sticker: { emoji: "👋", name: "Hello Leaf" },
     lines: [
-      L("ഹായ്!", "haay!", "Hi!", "سلام"),
+      L("നമസ്കാരം!", "namaskaaram!", "Hello!", "سلام"),
       L("സുഖമാണോ?", "sukhamaano?", "How are you?", "حالت چطوره؟"),
       L("സുഖം, നന്ദി.", "sukham, nandi.", "I'm fine, thank you.", "خوبم، ممنون"),
       L("അപ്പൂ, വാ!", "Appu, vaa!", "Appu, come!", "اپو، بیا"),
     ],
     scenes: [
-      { type: "story", who: "thatha", en: "Thatha lands on a palm. At home we don't talk like a textbook. We just say hi.", ml: "ഹായ്!", say: "haay" },
-      { type: "repeat", ...L("ഹായ്!", "haay!", "Hi!", "سلام") },
+      { type: "story", who: "thatha", en: "Thatha lands on a palm. At home we don't talk like a textbook. We say namaskaram, then sukhamano?", ml: "നമസ്കാരം!", say: "namaskaaram" },
+      { type: "repeat", ...L("നമസ്കാരം!", "namaskaaram!", "Hello!", "سلام") },
       { type: "ask", who: "thatha", prompt: L("സുഖമാണോ?", "sukhamaano?", "How are you?", "حالت چطوره؟"), reply: L("സുഖം, നന്ദി.", "sukham, nandi.", "I'm fine, thank you.", "خوبم، ممنون") },
       { type: "sayline", who: "appu", en: "Appu is waiting at the gate. Call him in the way family does.", line: L("അപ്പൂ, വാ!", "Appu, vaa!", "Appu, come!", "اپو، بیا") },
       { type: "roleplay", title: "Gate hello", turns: [
-        { who: "thatha", hear: L("ഹായ്! സുഖമാണോ?", "haay! sukhamaano?", "Hi! How are you?", "سلام! حالت چطوره؟"), sayBack: L("ഹായ്! സുഖം.", "haay! sukham.", "Hi! I'm fine.", "سلام! خوبم") },
+        { who: "thatha", hear: L("നമസ്കാരം! സുഖമാണോ?", "namaskaaram! sukhamaano?", "Hello! How are you?", "سلام! حالت چطوره؟"), sayBack: L("നമസ്കാരം! സുഖം.", "namaskaaram! sukham.", "Hello! I'm fine.", "سلام! خوبم") },
       ]},
     ],
   });
@@ -83,7 +83,7 @@
       L("ഇത് എന്റെ അമ്മയാ.", "ithu ente ammayaa.", "This is my mom.", "این مامان منه"),
       L("ഇത് എന്റെ അച്ഛനാ.", "ithu ente achchanaa.", "This is my dad.", "این بابای منه"),
       L("എന്റെ വീട്ടുകാർ ഇവിടെയുണ്ട്.", "ente veettukaar ivideyundu.", "My family is here.", "خانواده من اینجاست"),
-      L("അമ്മൂമ്മേ, ഹായ്.", "ammumme, haay.", "Hi, Grandma.", "سلام مادربزرگ"),
+      L("അമ്മൂമ്മേ, നമസ്കാരം.", "ammumme, namaskaaram.", "Hello, Grandma.", "سلام مادربزرگ"),
     ],
     scenes: [
       { type: "story", who: "thatha", en: "The veranda is full of family. Point and say who is who, the home way.", ml: "ഇത് ആരാ?", say: "ithu aaraa?" },
@@ -93,7 +93,7 @@
       { type: "repeat", ...L("ഇത് എന്റെ അമ്മയാ.", "ithu ente ammayaa.", "This is my mom.", "این مامان منه") },
       { type: "ask", who: "ammumma", prompt: L("ഇത് ആരാ?", "ithu aaraa?", "Who is this?", "این کیست؟"), reply: L("ഇത് എന്റെ അച്ഛനാ.", "ithu ente achchanaa.", "This is my dad.", "این بابای منه") },
       { type: "roleplay", title: "Grandma visit", turns: [
-        { who: "ammumma", hear: L("മോളേ, വാ. കഴിച്ചോ?", "mole, vaa. kazhicho?", "Dear, come. Did you eat?", "عزیزم بیا. غذا خوردی؟"), sayBack: L("അമ്മൂമ്മേ, ഹായ്. കഴിച്ചു.", "ammumme, haay. kazhichu.", "Hi Grandma. I ate.", "سلام مادربزرگ. خوردم") },
+        { who: "ammumma", hear: L("മോളേ, വാ. കഴിച്ചോ?", "mole, vaa. kazhicho?", "Dear, come. Did you eat?", "عزیزم بیا. غذا خوردی؟"), sayBack: L("അമ്മൂമ്മേ, നമസ്കാരം. കഴിച്ചു.", "ammumme, namaskaaram. kazhichu.", "Hello Grandma. I ate.", "سلام مادربزرگ. خوردم") },
       ]},
       { type: "prompt", who: "thatha", en: "Tell Thatha one home sentence about your family.", model: L("എന്റെ വീട്ടുകാർ ഇവിടെയുണ്ട്.", "ente veettukaar ivideyundu.", "My family is here.", "خانواده من اینجاست") },
     ],
@@ -112,7 +112,7 @@
       { type: "repeat", ...L("പതുക്കെ പറയാമോ?", "pathukke parayaamo?", "Can you say it slowly?", "می‌شود آهسته بگویی؟") },
       { type: "ask", who: "thatha", prompt: L("മലയാളം പറയാമോ?", "malayaalam parayaamo?", "Can you speak Malayalam?", "می‌توانی مالایالم حرف بزنی؟"), reply: L("എനിക്ക് കുറച്ച് മലയാളം പറയാം.", "enikku kurachu malayaalam parayaam.", "I can speak a little Malayalam.", "کمی مالایالم می‌توانم حرف بزنم") },
       { type: "roleplay", title: "Neighbor chat", turns: [
-        { who: "thatha", hear: L("ഹായ്! നിന്റെ പേരെന്താ?", "haay! ninte perenthaa?", "Hi! What's your name?", "سلام! اسمت چیه؟"), sayBack: L("ഹായ്! എന്റെ പേര് മായ.", "haay! ente peru Maya.", "Hi! My name is Maya.", "سلام! اسم من مایا است") },
+        { who: "thatha", hear: L("നമസ്കാരം! നിന്റെ പേരെന്താ?", "namaskaaram! ninte perenthaa?", "Hello! What's your name?", "سلام! اسمت چیه؟"), sayBack: L("നമസ്കാരം! എന്റെ പേര് മായ.", "namaskaaram! ente peru Maya.", "Hello! My name is Maya.", "سلام! اسم من مایا است") },
         { who: "thatha", hear: L("കഴിച്ചോ?", "kazhicho?", "Did you eat?", "غذا خوردی؟"), sayBack: L("കഴിച്ചു. ശരി, പിന്നെ കാണാം.", "kazhichu. shari, pinne kaanaam.", "I ate. Okay, see you later.", "خوردم. باشه، بعداً می‌بینمت") },
       ]},
     ],
@@ -306,15 +306,15 @@
     sticker: { emoji: "📚", name: "School Badge" },
     lines: [
       L("ഇത് എന്റെ പുസ്തകമാ.", "ithu ente pusthakamaa.", "This is my book.", "این کتاب منه"),
-      L("ടീച്ചറേ, ഒന്ന് സഹായിക്കാമോ?", "teacher, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟"),
-      L("എനിക്ക് സ്കൂൾ ഇഷ്ടാ.", "enikku school ishtaa.", "I like school.", "من مدرسه را دوست دارم"),
+      L("അധ്യാപികേ, ഒന്ന് സഹായിക്കാമോ?", "adhyaapikey, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟"),
+      L("എനിക്ക് പള്ളിക്കൂടം ഇഷ്ടാ.", "enikku pallikkoodam ishtaa.", "I like school.", "من مدرسه را دوست دارم"),
     ],
     scenes: [
-      { type: "story", who: "thatha", en: "School path. Practice the sentences you would actually say.", ml: "സ്കൂളിലേക്ക് പോകാം.", say: "schoolilekku pokaam" },
+      { type: "story", who: "thatha", en: "School path. Practice the sentences you would actually say.", ml: "പള്ളിക്കൂടത്തിലേക്ക് പോകാം.", say: "pallikkoodathilekku pokaam" },
       { type: "repeat", ...L("ഇത് എന്റെ പുസ്തകമാ.", "ithu ente pusthakamaa.", "This is my book.", "این کتاب منه") },
       { type: "ask", who: "thatha", prompt: L("ഇത് ആരുടെ പുസ്തകമാ?", "ithu aarude pusthakamaa?", "Whose book is this?", "این کتاب کیست؟"), reply: L("ഇത് എന്റെ പുസ്തകമാ.", "ithu ente pusthakamaa.", "This is my book.", "این کتاب منه") },
       { type: "roleplay", title: "Ask the teacher", turns: [
-        { who: "thatha", hear: L("എന്താ വേണ്ടത്?", "enthaa vendathu?", "What do you need?", "چه لازم داری؟"), sayBack: L("ടീച്ചറേ, ഒന്ന് സഹായിക്കാമോ?", "teacher, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟") },
+        { who: "thatha", hear: L("എന്താ വേണ്ടത്?", "enthaa vendathu?", "What do you need?", "چه لازم داری؟"), sayBack: L("അധ്യാപികേ, ഒന്ന് സഹായിക്കാമോ?", "adhyaapikey, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟") },
       ]},
     ],
   });
@@ -339,16 +339,16 @@
     id: "c18", worldId: "schoolpath", kind: "story", title: "Ask the way", minutes: 4,
     sticker: { emoji: "🧭", name: "Path Compass" },
     lines: [
-      L("സ്കൂൾ എവിടെയാ?", "school evideyaa?", "Where's the school?", "مدرسه کجاست؟"),
+      L("പള്ളിക്കൂടം എവിടെയാ?", "pallikkoodam evideyaa?", "Where's the school?", "مدرسه کجاست؟"),
       L("ഇടത്തോട്ട് പോ.", "idathottu po.", "Go left.", "به چپ برو"),
       L("നേരെ പോയാൽ മതി.", "nere poyaal mathi.", "Just go straight.", "فقط مستقیم برو"),
     ],
     scenes: [
       { type: "story", who: "thatha", en: "The path twists. Ask, then tell someone the way.", ml: "എങ്ങോട്ടാ പോണ്ടേ?", say: "engottaa ponde?" },
-      { type: "repeat", ...L("സ്കൂൾ എവിടെയാ?", "school evideyaa?", "Where's the school?", "مدرسه کجاست؟") },
+      { type: "repeat", ...L("പള്ളിക്കൂടം എവിടെയാ?", "pallikkoodam evideyaa?", "Where's the school?", "مدرسه کجاست؟") },
       { type: "ask", who: "appu", prompt: L("എങ്ങോട്ടാ പോണ്ടേ?", "engottaa ponde?", "Which way should I go?", "از کدام طرف بروم؟"), reply: L("ഇടത്തോട്ട് പോ.", "idathottu po.", "Go left.", "به چپ برو") },
       { type: "roleplay", title: "Help a friend", turns: [
-        { who: "appu", hear: L("സ്കൂൾ എവിടെയാ?", "school evideyaa?", "Where's the school?", "مدرسه کجاست؟"), sayBack: L("നേരെ പോയാൽ മതി.", "nere poyaal mathi.", "Just go straight.", "فقط مستقیم برو") },
+        { who: "appu", hear: L("പള്ളിക്കൂടം എവിടെയാ?", "pallikkoodam evideyaa?", "Where's the school?", "مدرسه کجاست؟"), sayBack: L("നേരെ പോയാൽ മതി.", "nere poyaal mathi.", "Just go straight.", "فقط مستقیم برو") },
       ]},
     ],
   });
@@ -414,14 +414,14 @@
     id: "c22", worldId: "onamtown", kind: "story", title: "Hold a whole conversation", minutes: 5,
     sticker: { emoji: "🎤", name: "Brave Mic" },
     lines: [
-      L("ഹായ്, സുഖമാണോ?", "haay, sukhamaano?", "Hi, how are you?", "سلام، حالت چطوره؟"),
+      L("നമസ്കാരം, സുഖമാണോ?", "namaskaaram, sukhamaano?", "Hello, how are you?", "سلام، حالت چطوره؟"),
       L("എനിക്ക് സന്തോഷായി.", "enikku santhoshaayi.", "I feel happy.", "خوشحال شدم"),
       L("നന്ദി. പിന്നെ കാണാം.", "nandi. pinne kaanaam.", "Thanks. See you later.", "ممنون. بعداً می‌بینمت"),
     ],
     scenes: [
-      { type: "story", who: "thatha", en: "Today you lead the talk. Greet, answer, and say bye.", ml: "നീ പറ.", say: "nee para" },
+      { type: "story", who: "thatha", en: "Today you lead the talk. Greet, answer, and say see you later.", ml: "നീ പറ.", say: "nee para" },
       { type: "roleplay", title: "Festival friend", turns: [
-        { who: "thatha", hear: L("ഹായ്, സുഖമാണോ?", "haay, sukhamaano?", "Hi, how are you?", "سلام، حالت چطوره؟"), sayBack: L("സുഖം. നിനക്കോ?", "sukham. ninakko?", "I'm fine. And you?", "خوبم. تو چطور؟") },
+        { who: "thatha", hear: L("നമസ്കാരം, സുഖമാണോ?", "namaskaaram, sukhamaano?", "Hello, how are you?", "سلام، حالت چطوره؟"), sayBack: L("സുഖം. നിനക്കോ?", "sukham. ninakko?", "I'm fine. And you?", "خوبم. تو چطور؟") },
         { who: "appu", hear: L("ഓണം ഇഷ്ടായോ?", "Onam ishtaayo?", "Did you like Onam?", "اونام را دوست داشتی؟"), sayBack: L("അതെ, എനിക്ക് സന്തോഷായി.", "athe, enikku santhoshaayi.", "Yes, I feel happy.", "بله، خوشحال شدم") },
         { who: "thatha", hear: L("ശരി, പിന്നെ കാണാം.", "shari, pinne kaanaam.", "Okay, see you later.", "باشه، بعداً می‌بینمت"), sayBack: L("നന്ദി. പിന്നെ കാണാം.", "nandi. pinne kaanaam.", "Thanks. See you later.", "ممنون. بعداً می‌بینمت") },
       ]},
