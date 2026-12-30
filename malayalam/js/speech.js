@@ -2,6 +2,7 @@
   const Speech = {
     ready: false,
     unlocked: false,
+    unlocking: null,
     manifest: {},
     malayalamVoice: null,
     recognition: null,
@@ -16,10 +17,25 @@
     return String(text || "").trim();
   }
 
+  function withTimeout(promise, ms, fallback) {
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = (value) => {
+        if (done) return;
+        done = true;
+        resolve(value);
+      };
+      Promise.resolve(promise).then(finish, () => finish(fallback));
+      setTimeout(() => finish(fallback), ms);
+    });
+  }
+
   Speech.init = function init() {
     Speech.player = new Audio();
     Speech.player.preload = "auto";
     Speech.player.playsInline = true;
+    Speech.player.setAttribute("playsinline", "true");
+    Speech.player.setAttribute("webkit-playsinline", "true");
     fetch("audio/manifest.json")
       .then((res) => (res.ok ? res.json() : {}))
       .then((data) => {
@@ -53,21 +69,52 @@
 
   Speech.unlock = function unlock() {
     if (Speech.unlocked) return Promise.resolve(true);
+    if (Speech.unlocking) return Speech.unlocking;
     const audio = Speech.player || new Audio();
     audio.muted = false;
     audio.volume = 1;
     const silent = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
     audio.src = silent;
-    return audio.play().then(() => {
+    Speech.unlocking = withTimeout(audio.play(), 700, false).then((started) => {
+      Speech.unlocking = null;
+      if (started === false) return false;
       Speech.unlocked = true;
-      audio.pause();
+      try { audio.pause(); } catch (err) { /* ignore */ }
       return true;
-    }).catch(() => false);
+    });
+    return Speech.unlocking;
   };
 
   Speech.clipUrl = function clipUrl(text) {
     return Speech.manifest[keyFor(text)] || null;
   };
+
+  function waitForClip(audio, rate) {
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        audio.removeEventListener("ended", onEnded);
+        audio.removeEventListener("error", onError);
+        audio.removeEventListener("pause", onPause);
+        resolve(ok);
+      };
+      const onEnded = () => finish(true);
+      const onError = () => finish(false);
+      const onPause = () => {
+        if (audio.ended || audio.currentTime === 0) finish(true);
+      };
+      audio.addEventListener("ended", onEnded);
+      audio.addEventListener("error", onError);
+      audio.addEventListener("pause", onPause);
+      const duration = Number(audio.duration);
+      const ms = Number.isFinite(duration) && duration > 0
+        ? Math.min(12000, Math.max(1800, (duration / Math.max(rate, 0.5)) * 1000 + 900))
+        : 8000;
+      setTimeout(() => finish(true), ms);
+    });
+  }
 
   Speech.speak = function speak(text, opts) {
     const options = opts || {};
@@ -81,15 +128,10 @@
       audio.muted = false;
       audio.volume = 1;
       audio.playbackRate = rate;
-      return audio.play().then(() => new Promise((resolve) => {
-        const done = () => {
-          audio.removeEventListener("ended", done);
-          audio.removeEventListener("pause", done);
-          resolve(true);
-        };
-        audio.addEventListener("ended", done);
-        audio.addEventListener("pause", done);
-      })).catch(() => Speech.speakFallback(text, rate));
+      return withTimeout(audio.play(), 1200, false).then((started) => {
+        if (started === false) return Speech.speakFallback(text, rate);
+        return waitForClip(audio, rate);
+      }).catch(() => Speech.speakFallback(text, rate));
     }
     return Speech.speakFallback(text, rate);
   };
@@ -102,9 +144,21 @@
     utter.rate = Math.max(0.6, (rate || 1) * 0.86);
     if (Speech.malayalamVoice) utter.voice = Speech.malayalamVoice;
     return new Promise((resolve) => {
-      utter.onend = () => resolve(true);
-      utter.onerror = () => resolve(false);
-      global.speechSynthesis.speak(utter);
+      let done = false;
+      const finish = (ok) => {
+        if (done) return;
+        done = true;
+        resolve(ok);
+      };
+      utter.onend = () => finish(true);
+      utter.onerror = () => finish(false);
+      try {
+        global.speechSynthesis.speak(utter);
+      } catch (err) {
+        finish(false);
+        return;
+      }
+      setTimeout(() => finish(false), 8000);
     });
   };
 
@@ -140,7 +194,12 @@
   Speech.startRecording = async function startRecording() {
     if (!Speech.canRecord()) return { ok: false, reason: "unsupported" };
     Speech.stopPlayback();
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const stream = await withTimeout(
+      navigator.mediaDevices.getUserMedia({ audio: true }),
+      20000,
+      null
+    );
+    if (!stream) return { ok: false, reason: "denied" };
     const mime = MediaRecorder.isTypeSupported("audio/mp4")
       ? "audio/mp4"
       : (MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "");
@@ -161,15 +220,22 @@
         resolve(Speech.recordingUrl);
         return;
       }
-      recorder.onstop = () => {
-        recorder.stream.getTracks().forEach((track) => track.stop());
-        if (Speech.recordingUrl) URL.revokeObjectURL(Speech.recordingUrl);
-        const blob = new Blob(Speech.chunks, { type: recorder.mimeType || "audio/webm" });
-        Speech.recordingUrl = URL.createObjectURL(blob);
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        try { recorder.stream.getTracks().forEach((track) => track.stop()); } catch (err) { /* ignore */ }
+        if (Speech.chunks.length) {
+          if (Speech.recordingUrl) URL.revokeObjectURL(Speech.recordingUrl);
+          const blob = new Blob(Speech.chunks, { type: recorder.mimeType || "audio/webm" });
+          Speech.recordingUrl = URL.createObjectURL(blob);
+        }
         Speech.recorder = null;
         resolve(Speech.recordingUrl);
       };
-      recorder.stop();
+      recorder.onstop = finish;
+      try { recorder.stop(); } catch (err) { finish(); }
+      setTimeout(finish, 1500);
     });
   };
 
@@ -181,7 +247,7 @@
     audio.playbackRate = 1;
     audio.muted = false;
     audio.volume = 1;
-    return audio.play().then(() => true).catch(() => false);
+    return withTimeout(audio.play(), 1200, false).then((started) => started !== false);
   };
 
   Speech.canListen = function canListen() {
@@ -212,6 +278,7 @@
       rec.onend = () => finish({ ok: false, reason: "ended" });
       try { rec.start(); } catch (err) { finish({ ok: false, reason: "error" }); }
       setTimeout(() => { try { rec.stop(); } catch (err) { /* ignore */ } }, 6000);
+      setTimeout(() => finish({ ok: false, reason: "timeout" }), 7500);
     });
   };
 
