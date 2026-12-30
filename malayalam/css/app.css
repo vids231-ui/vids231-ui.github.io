@@ -109,6 +109,12 @@ h2 { font-size: 1.25rem; margin: 0 0 12px; }
   font-size: 1.4rem;
 }
 .speak-btn { display: block; margin: 8px auto 12px; background: #ccfbf1; }
+.try-first { text-align: center; color: var(--muted); }
+.hint-ladder { background: #fff7ed; border-radius: 16px; padding: 10px; margin-top: 8px; }
+.hint-show { text-align: center; font-size: 1.15rem; }
+.say-scene .btn { margin-top: 8px; }
+.chunk-box { background: #f0fdfa; border-radius: 16px; padding: 8px; margin-top: 8px; }
+.chunk-box p { margin: 4px 0 0; text-align: center; color: var(--muted); }
 
 .world { margin-bottom: 14px; border-top: 8px solid var(--world); }
 .world.locked { opacity: 0.72; }
