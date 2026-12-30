@@ -11,7 +11,7 @@
 
   speech.init();
   speech.onReady = function () {
-    if (view.name === "home" || view.name === "map") render();
+    if (view.name === "home" || view.name === "map") render({ scroll: false });
   };
 
   function save() { storeApi.save(store); }
@@ -93,13 +93,15 @@
     return null;
   }
 
-  function render() {
-    if (view.name === "home") return renderHome();
-    if (view.name === "map") return renderMap();
-    if (view.name === "stickers") return renderStickers();
-    if (view.name === "play") return renderPlay();
-    if (view.name === "win") return renderWin();
-    renderHome();
+  function render(opts) {
+    const options = opts || {};
+    if (view.name === "home") renderHome();
+    else if (view.name === "map") renderMap();
+    else if (view.name === "stickers") renderStickers();
+    else if (view.name === "play") renderPlay();
+    else if (view.name === "win") renderWin();
+    else renderHome();
+    if (options.scroll !== false) window.scrollTo(0, 0);
   }
 
   function renderHome() {
@@ -180,6 +182,7 @@
             <h1>Sticker book</h1>
             <p>${store.stickers.length} of ${all.length} collected</p>
           </div>
+          <button type="button" class="icon-btn" data-action="home" aria-label="Home">🏠</button>
         </header>
         <div class="sticker-grid">
           ${all.map((ch) => {
@@ -205,7 +208,9 @@
       helpOpen: false,
       turnIndex: 0,
       built: [],
+      builtDone: false,
       recording: false,
+      feedback: "",
     };
     store.lastId = id;
     store.lastScene = 0;
@@ -216,12 +221,30 @@
 
   function currentScene() { return play.scenes[play.index]; }
 
+  function nextLabel(scene) {
+    if (!scene) return "Next";
+    if (scene.type === "buildsay" && !play.builtDone) return "Next";
+    if (["repeat", "ask", "sayline", "prompt", "roleplay", "buildsay"].includes(scene.type)) {
+      return "I said it!";
+    }
+    return "Next";
+  }
+
+  function renderNavDock(scene) {
+    return `
+      <nav class="nav-dock" aria-label="Lesson controls">
+        <button type="button" class="btn ghost huge" data-action="back">Back</button>
+        <button type="button" class="btn primary huge" data-action="next">${nextLabel(scene)}</button>
+      </nav>`;
+  }
+
   function renderPlay() {
     const scene = currentScene();
     const ch = play.chapter;
     app.innerHTML = `
       <main class="screen play">
-        <header class="topbar">
+        <header class="topbar play-top">
+          <button type="button" class="icon-btn" data-action="home" aria-label="Home">🏠</button>
           <button type="button" class="icon-btn" data-action="map" aria-label="Map">🗺️</button>
           <div>
             <h1>${escapeHtml(ch.title)}</h1>
@@ -231,6 +254,7 @@
         <section class="stage" data-scene="${scene.type}">
           ${renderScene(scene)}
         </section>
+        ${renderNavDock(scene)}
       </main>`;
   }
 
@@ -244,6 +268,11 @@
     return "<p>Keep going!</p>";
   }
 
+  function feedbackHtml() {
+    if (!play || !play.feedback) return `<p class="feedback" id="feedback" hidden></p>`;
+    return `<p class="feedback ok" id="feedback">${escapeHtml(play.feedback)}</p>`;
+  }
+
   function renderStory(scene) {
     const who = whoMeta(scene.who);
     return `
@@ -253,7 +282,6 @@
         ${scene.ml ? `<p class="ml big">${escapeHtml(scene.ml)}</p>
           <button type="button" class="btn secondary huge" data-action="hear" data-text="${escapeAttr(scene.ml)}">🔊 Hear it</button>
           <button type="button" class="btn ghost" data-action="hear-slow" data-text="${escapeAttr(scene.ml)}">🐢 Hear it slowly</button>` : ""}
-        <button type="button" class="btn primary huge" data-action="next">Next</button>
       </article>`;
   }
 
@@ -268,7 +296,7 @@
               <span class="pic">${opt.pic}</span><span>${escapeHtml(opt.label)}</span>
             </button>`).join("")}
         </div>
-        <p class="feedback" id="feedback" hidden></p>
+        ${feedbackHtml()}
       </div>`;
   }
 
@@ -289,9 +317,9 @@
         </div>
         <div class="row-btns">
           <button type="button" class="btn ghost" data-action="clear-build">Clear</button>
-          <button type="button" class="btn primary" data-action="check-build">Now say it</button>
+          <button type="button" class="btn secondary" data-action="check-build">Now say it</button>
         </div>
-        <p class="feedback" id="feedback" hidden></p>
+        ${feedbackHtml()}
       </div>`;
   }
 
@@ -328,8 +356,7 @@
         ${speech.canListen() ? `<button type="button" class="btn ghost" data-action="listen-me">Optional: check with mic</button>` : ""}
         <button type="button" class="btn ghost" data-action="toggle-help">Need a hint?</button>
         ${play.helpOpen ? renderHints(line, parts) : ""}
-        <p class="feedback" id="feedback" hidden></p>
-        <button type="button" class="btn primary huge" data-action="said-it">I said it!</button>
+        ${feedbackHtml()}
       </div>`;
   }
 
@@ -351,6 +378,14 @@
     const nextId = course.order[course.order.indexOf(play.id) + 1];
     app.innerHTML = `
       <main class="screen win">
+        <header class="topbar win-top">
+          <button type="button" class="icon-btn" data-action="home" aria-label="Home">🏠</button>
+          <button type="button" class="icon-btn" data-action="map" aria-label="Map">🗺️</button>
+          <div>
+            <h1>You spoke it!</h1>
+            <p>${escapeHtml(ch.title)}</p>
+          </div>
+        </header>
         <div class="win-card">
           <p class="eyebrow">You spoke it!</p>
           <div class="win-sticker">${ch.sticker.emoji}</div>
@@ -362,8 +397,24 @@
           </button>
           <button type="button" class="btn ghost" data-action="stickers">See sticker book</button>
         </div>
+        <nav class="nav-dock" aria-label="After lesson">
+          <button type="button" class="btn ghost huge" data-action="map">Map</button>
+          <button type="button" class="btn primary huge" data-action="${nextId ? "open-chapter" : "home"}" data-id="${nextId || ""}">
+            ${nextId ? "Next" : "Home"}
+          </button>
+        </nav>
       </main>`;
     burst();
+  }
+
+  function resetSceneState() {
+    play.hint = 0;
+    play.helpOpen = false;
+    play.turnIndex = 0;
+    play.built = [];
+    play.builtDone = false;
+    play.recording = false;
+    play.feedback = "";
   }
 
   function goNext() {
@@ -372,12 +423,56 @@
       return;
     }
     play.index += 1;
-    play.hint = 0;
-    play.helpOpen = false;
-    play.turnIndex = 0;
-    play.built = [];
-    play.builtDone = false;
-    play.recording = false;
+    resetSceneState();
+    store.lastScene = play.index;
+    save();
+    render();
+  }
+
+  function goForward() {
+    const scene = currentScene();
+    if (!scene) return;
+    if (scene.type === "buildsay" && !play.builtDone) {
+      play.builtDone = true;
+      play.feedback = "";
+      render();
+      return;
+    }
+    if (scene.type === "roleplay" && play.turnIndex < scene.turns.length - 1) {
+      play.turnIndex += 1;
+      play.hint = 0;
+      play.helpOpen = false;
+      play.feedback = "Lovely. Next line!";
+      render();
+      return;
+    }
+    goNext();
+  }
+
+  function goBack() {
+    const scene = currentScene();
+    if (scene && scene.type === "roleplay" && play.turnIndex > 0) {
+      play.turnIndex -= 1;
+      play.hint = 0;
+      play.helpOpen = false;
+      play.feedback = "";
+      render();
+      return;
+    }
+    if (scene && scene.type === "buildsay" && play.builtDone) {
+      play.builtDone = false;
+      play.feedback = "";
+      render();
+      return;
+    }
+    if (play.index <= 0) {
+      speech.stop();
+      view = { name: "map" };
+      render();
+      return;
+    }
+    play.index -= 1;
+    resetSceneState();
     store.lastScene = play.index;
     save();
     render();
@@ -406,6 +501,7 @@
   }
 
   function showFeedback(text) {
+    if (play) play.feedback = text;
     const el = document.getElementById("feedback");
     if (!el) return;
     el.hidden = false;
@@ -413,8 +509,20 @@
     el.textContent = text;
   }
 
+  function goHome() {
+    speech.stop();
+    view = { name: "home" };
+    render();
+  }
+
+  function goMap() {
+    speech.stop();
+    view = { name: "map" };
+    render();
+  }
+
   app.addEventListener("click", async (event) => {
-    await speech.unlock();
+    speech.unlock();
     const btn = event.target.closest("[data-action]");
     if (!btn) return;
     const action = btn.getAttribute("data-action");
@@ -427,8 +535,8 @@
       render();
       return;
     }
-    if (action === "home") { view = { name: "home" }; render(); return; }
-    if (action === "map") { speech.stop(); view = { name: "map" }; render(); return; }
+    if (action === "home") { goHome(); return; }
+    if (action === "map") { goMap(); return; }
     if (action === "stickers") { view = { name: "stickers" }; render(); return; }
     if (action === "reset") {
       if (confirm("Start the adventure over? Stickers will hide until you earn them again.")) {
@@ -443,7 +551,8 @@
       if (id) startChapter(id);
       return;
     }
-    if (action === "next") { goNext(); return; }
+    if (action === "next" || action === "said-it") { goForward(); return; }
+    if (action === "back") { goBack(); return; }
 
     if (action === "hear") {
       await speech.speak(btn.getAttribute("data-text"));
@@ -476,13 +585,13 @@
     }
     if (action === "toggle-help") {
       play.helpOpen = !play.helpOpen;
-      render();
+      render({ scroll: false });
       return;
     }
     if (action === "hint") {
       play.hint = Math.max(play.hint, Number(btn.getAttribute("data-level")));
       play.helpOpen = true;
-      render();
+      render({ scroll: false });
       if (play.hint >= 2) {
         const line = targetLine(currentScene());
         await speech.speakChunks(chunksOf(line.ml), { rate: 0.7 });
@@ -491,21 +600,22 @@
     }
     if (action === "warmup") {
       if (btn.getAttribute("data-correct") === "1") {
-        showFeedback("Yes! Now we will say it.");
-        setTimeout(goNext, 600);
+        showFeedback("Yes! Tap Next when you are ready.");
       } else {
-        showFeedback("Almost! Try with me.");
+        showFeedback("Almost! Try with me, or tap Next.");
       }
       return;
     }
     if (action === "tile") {
       play.built.push(btn.getAttribute("data-key"));
-      render();
+      play.feedback = "";
+      render({ scroll: false });
       return;
     }
     if (action === "clear-build") {
       play.built = [];
-      render();
+      play.feedback = "";
+      render({ scroll: false });
       return;
     }
     if (action === "check-build") {
@@ -514,6 +624,7 @@
       const ok = built.length === scene.answer.length && built.every((tile, i) => tile === scene.answer[i]);
       if (ok) {
         play.builtDone = true;
+        play.feedback = "";
         render();
       } else {
         showFeedback("Almost! Try with me. You can clear and build again.");
@@ -524,21 +635,24 @@
       try {
         if (!play.recording) {
           const started = await speech.startRecording();
-          if (!started.ok) showFeedback("Recording is not available. You can still say it.");
-          else {
+          if (!started.ok) {
+            play.feedback = "Recording is optional. You can still say it and tap Next.";
+            render({ scroll: false });
+          } else {
             play.recording = true;
-            render();
+            play.feedback = "";
+            render({ scroll: false });
           }
         } else {
           await speech.stopRecording();
           play.recording = false;
-          render();
-          showFeedback("Nice. Play your voice and compare.");
+          play.feedback = "Nice. Play your voice and compare.";
+          render({ scroll: false });
         }
       } catch (err) {
         play.recording = false;
-        showFeedback("Mic permission is optional. You can still tap I said it.");
-        render();
+        play.feedback = "Mic permission is optional. You can still tap I said it.";
+        render({ scroll: false });
       }
       return;
     }
@@ -553,18 +667,6 @@
       if (result.ok) showFeedback("I heard you. Lovely try!");
       else showFeedback("No worries. Tap I said it when you are ready.");
       return;
-    }
-    if (action === "said-it") {
-      const scene = currentScene();
-      if (scene.type === "roleplay" && play.turnIndex < scene.turns.length - 1) {
-        play.turnIndex += 1;
-        play.hint = 0;
-        play.helpOpen = false;
-        render();
-        showFeedback("Lovely. Next line!");
-        return;
-      }
-      goNext();
     }
   });
 

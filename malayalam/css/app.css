@@ -40,6 +40,10 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
   padding: 16px 14px 40px;
 }
 
+.screen.play, .screen.win {
+  padding-bottom: calc(128px + env(safe-area-inset-bottom));
+}
+
 .hero-card, .story-card, .win-card, .world, .teach, .quiz, .choice, .match, .build, .say-scene {
   background: var(--card);
   border-radius: var(--radius);
@@ -98,6 +102,36 @@ h2 { font-size: 1.25rem; margin: 0 0 12px; }
   align-items: center;
   margin-bottom: 12px;
 }
+.topbar.play-top, .topbar.win-top {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  grid-template-columns: 52px 52px 1fr;
+  padding: 8px 0 10px;
+  background: linear-gradient(#fff7ed 70%, rgba(255, 247, 237, 0));
+}
+.topbar.win-top { grid-template-columns: 52px 52px 1fr; }
+.nav-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+  width: min(720px, 100%);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: #fff7ed;
+  box-shadow: 0 -10px 24px rgba(28, 25, 23, 0.08);
+}
+.nav-dock .btn {
+  margin-top: 0;
+  white-space: nowrap;
+  padding: 10px 12px;
+  font-size: 1.05rem;
+}
+.nav-dock.single { grid-template-columns: 1fr; }
 .topbar h1 { font-size: 1.25rem; margin: 0; }
 .topbar p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .icon-btn, .speak-btn {
