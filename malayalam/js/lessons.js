@@ -306,15 +306,15 @@
     sticker: { emoji: "📚", name: "School Badge" },
     lines: [
       L("ഇത് എന്റെ പുസ്തകമാ.", "ithu ente pusthakamaa.", "This is my book.", "این کتاب منه"),
-      L("അധ്യാപികേ, ഒന്ന് സഹായിക്കാമോ?", "adhyaapikey, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟"),
-      L("എനിക്ക് പള്ളിക്കൂടം ഇഷ്ടാ.", "enikku pallikkoodam ishtaa.", "I like school.", "من مدرسه را دوست دارم"),
+      L("ടീച്ചറേ, ഒന്ന് സഹായിക്കാമോ?", "teacher, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟"),
+      L("എനിക്ക് സ്കൂൾ ഇഷ്ടാ.", "enikku school ishtaa.", "I like school.", "من مدرسه را دوست دارم"),
     ],
     scenes: [
-      { type: "story", who: "thatha", en: "School path. Practice the sentences you would actually say.", ml: "പള്ളിക്കൂടത്തിലേക്ക് പോകാം.", say: "pallikkoodathilekku pokaam" },
+      { type: "story", who: "thatha", en: "School path. Practice the sentences you would actually say.", ml: "സ്കൂളിലേക്ക് പോകാം.", say: "schoolilekku pokaam" },
       { type: "repeat", ...L("ഇത് എന്റെ പുസ്തകമാ.", "ithu ente pusthakamaa.", "This is my book.", "این کتاب منه") },
       { type: "ask", who: "thatha", prompt: L("ഇത് ആരുടെ പുസ്തകമാ?", "ithu aarude pusthakamaa?", "Whose book is this?", "این کتاب کیست؟"), reply: L("ഇത് എന്റെ പുസ്തകമാ.", "ithu ente pusthakamaa.", "This is my book.", "این کتاب منه") },
       { type: "roleplay", title: "Ask the teacher", turns: [
-        { who: "thatha", hear: L("എന്താ വേണ്ടത്?", "enthaa vendathu?", "What do you need?", "چه لازم داری؟"), sayBack: L("അധ്യാപികേ, ഒന്ന് സഹായിക്കാമോ?", "adhyaapikey, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟") },
+        { who: "thatha", hear: L("എന്താ വേണ്ടത്?", "enthaa vendathu?", "What do you need?", "چه لازم داری؟"), sayBack: L("ടീച്ചറേ, ഒന്ന് സഹായിക്കാമോ?", "teacher, onnu sahaayikkaamo?", "Teacher, can you help me?", "معلم، می‌شود کمک کنید؟") },
       ]},
     ],
   });
@@ -339,16 +339,16 @@
     id: "c18", worldId: "schoolpath", kind: "story", title: "Ask the way", minutes: 4,
     sticker: { emoji: "🧭", name: "Path Compass" },
     lines: [
-      L("പള്ളിക്കൂടം എവിടെയാ?", "pallikkoodam evideyaa?", "Where's the school?", "مدرسه کجاست؟"),
+      L("സ്കൂൾ എവിടെയാ?", "school evideyaa?", "Where's the school?", "مدرسه کجاست؟"),
       L("ഇടത്തോട്ട് പോ.", "idathottu po.", "Go left.", "به چپ برو"),
       L("നേരെ പോയാൽ മതി.", "nere poyaal mathi.", "Just go straight.", "فقط مستقیم برو"),
     ],
     scenes: [
       { type: "story", who: "thatha", en: "The path twists. Ask, then tell someone the way.", ml: "എങ്ങോട്ടാ പോണ്ടേ?", say: "engottaa ponde?" },
-      { type: "repeat", ...L("പള്ളിക്കൂടം എവിടെയാ?", "pallikkoodam evideyaa?", "Where's the school?", "مدرسه کجاست؟") },
+      { type: "repeat", ...L("സ്കൂൾ എവിടെയാ?", "school evideyaa?", "Where's the school?", "مدرسه کجاست؟") },
       { type: "ask", who: "appu", prompt: L("എങ്ങോട്ടാ പോണ്ടേ?", "engottaa ponde?", "Which way should I go?", "از کدام طرف بروم؟"), reply: L("ഇടത്തോട്ട് പോ.", "idathottu po.", "Go left.", "به چپ برو") },
       { type: "roleplay", title: "Help a friend", turns: [
-        { who: "appu", hear: L("പള്ളിക്കൂടം എവിടെയാ?", "pallikkoodam evideyaa?", "Where's the school?", "مدرسه کجاست؟"), sayBack: L("നേരെ പോയാൽ മതി.", "nere poyaal mathi.", "Just go straight.", "فقط مستقیم برو") },
+        { who: "appu", hear: L("സ്കൂൾ എവിടെയാ?", "school evideyaa?", "Where's the school?", "مدرسه کجاست؟"), sayBack: L("നേരെ പോയാൽ മതി.", "nere poyaal mathi.", "Just go straight.", "فقط مستقیم برو") },
       ]},
     ],
   });
