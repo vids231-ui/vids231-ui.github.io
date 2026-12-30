@@ -106,11 +106,13 @@
       .nav-highlights { color: #7a3e00; background: var(--amber-soft); }
       .nav-job { color: var(--teal-deep); background: var(--teal-soft); }
       .nav-expense { color: var(--coral-deep); background: var(--coral-soft); }
+      .nav-thatha { color: #1e3a8a; background: #dbeafe; }
       .nav-writing { color: var(--violet-deep); background: var(--violet-soft); }
 
       .section-nav a:focus-visible,
       .brand:focus-visible,
-      .skip-link:focus-visible {
+      .skip-link:focus-visible,
+      .try-it:focus-visible {
         outline: 2px solid var(--violet-deep);
         outline-offset: 2px;
       }
@@ -211,6 +213,7 @@
       .highlight-grid li:nth-child(4) { background: var(--amber-soft); color: #7a3e00; }
       .highlight-grid li:nth-child(5) { background: #dbeafe; color: #1e3a8a; }
       .highlight-grid li:nth-child(6) { background: #fce7f3; color: #9d174d; }
+      .highlight-grid li:nth-child(7) { background: #ffedd5; color: #9a3412; }
 
       .case-study {
         margin: 0 0 1.1rem;
@@ -231,6 +234,10 @@
 
       #expense-tracker .case-head {
         background: linear-gradient(135deg, #be123c, #9f1239 50%, #9a3412);
+      }
+
+      #thatha-talk .case-head {
+        background: linear-gradient(135deg, #c2410c, #9a3412 42%, #4b1d8a);
       }
 
       .case-head h2,
@@ -254,6 +261,8 @@
       #job-search .part h3 { color: var(--teal-deep); }
       #expense-tracker .part { background: #fff5f7; }
       #expense-tracker .part h3 { color: var(--coral-deep); }
+      #thatha-talk .part { background: #fff8eb; }
+      #thatha-talk .part h3 { color: var(--amber); }
 
       p { margin: 0 0 0.85rem; }
       ul { margin: 0 0 0.85rem; padding-left: 1.1rem; }
@@ -306,6 +315,22 @@
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--teal-deep);
+      }
+
+      #thatha-talk .results dt { color: var(--amber); }
+
+      .try-it {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.6rem;
+        margin: 0.15rem 0 0.35rem;
+        padding: 0.45rem 1.05rem;
+        border-radius: 999px;
+        background: #fff;
+        color: var(--amber);
+        font-weight: 800;
+        text-decoration: none;
       }
 
       .results dd { margin: 0.1rem 0 0; }
@@ -372,6 +397,7 @@
           <a class="nav-highlights" href="#highlights">Highlights</a>
           <a class="nav-job" href="#job-search">Job search</a>
           <a class="nav-expense" href="#expense-tracker">Expense tracker</a>
+          <a class="nav-thatha" href="#thatha-talk">Thatha Talk</a>
           <a class="nav-writing" href="#writing">Writing</a>
         </nav>
       </div>
@@ -395,6 +421,7 @@
           <li>Six Sigma Green Belt and Six Sigma White Belt</li>
           <li>90–95% team productivity and 90% team retention</li>
           <li>Generative AI workflow and AI fundamentals certifications</li>
+          <li>Thatha Talk: spoken Malayalam app, built in about 90 minutes</li>
         </ul>
       </section>
 
@@ -539,9 +566,96 @@
         </div>
       </section>
 
+      <section class="case-study" id="thatha-talk" aria-labelledby="thatha-heading">
+        <div class="case-head">
+          <p class="eyebrow">Case study</p>
+          <h2 id="thatha-heading">Case study: Thatha Talk</h2>
+          <p class="caption">December 30, 2026 · about 90 minutes · product owner, no code written</p>
+          <a class="try-it" href="https://vids231-ui.github.io/malayalam/">Try it</a>
+        </div>
+        <div class="case-body">
+          <div class="part">
+            <h3>Problem</h3>
+            <p>An 8-year-old girl understands Malayalam well but struggles to speak it. She is fluent in English and Persian, and she is restless, so regular lessons do not work. I needed a free, public, no-login web app that would get her speaking.</p>
+          </div>
+
+          <div class="part">
+            <h3>What I set up</h3>
+            <p>I acted as product owner and directed an AI assistant. I wrote no code. We built and refined Thatha Talk in about 90 minutes on December 30, 2026, roughly 5:50 to 7:30 PM IST, and hosted it free on GitHub Pages.</p>
+            <ul>
+              <li>22 short story chapters plus 5 review games across 5 worlds: Coconut Village, Backwater Boat, Rainy House, School Path, and Town and Onam.</li>
+              <li>Guide characters: Thatha the parrot and Appu the elephant.</li>
+              <li>Speaking-first design: the story moves on when she says her line.</li>
+              <li>Layered help stays hidden until tapped: hear it first, slow playback, say it with Appu, record and replay her own voice, and a 3-step hint ladder.</li>
+              <li>Hints never cost stars. Stars and a sticker book keep the adventure going.</li>
+              <li>Progress is saved only on the device. Voice recordings never leave the device.</li>
+            </ul>
+            <p>Requirement changes I drove:</p>
+            <ul>
+              <li>Asked for at least 20 chapters, up from an initial 6–8.</li>
+              <li>Told the builder she understands Malayalam but struggles to speak, so lessons shifted from recognition quizzes to speaking practice.</li>
+              <li>Asked for support while she is speaking.</li>
+              <li>Asked for natural, local Kerala Malayalam.</li>
+            </ul>
+          </div>
+
+          <div class="part">
+            <h3>Results</h3>
+            <div class="callouts">
+              <div class="callout amber"><strong>~90</strong><span>minutes to build and refine</span></div>
+              <div class="callout violet"><strong>22</strong><span>story chapters, plus 5 review games</span></div>
+              <div class="callout teal"><strong>279</strong><span>pre-recorded audio clips</span></div>
+            </div>
+            <dl class="results">
+              <div>
+                <dt>Time</dt>
+                <dd>About 90 minutes on December 30, 2026, roughly 5:50 to 7:30 PM IST</dd>
+              </div>
+              <div>
+                <dt>What shipped</dt>
+                <dd>A free, public, no-login web app with 22 story chapters and 5 review games across 5 worlds</dd>
+              </div>
+              <div>
+                <dt>Hosting</dt>
+                <dd>Hosted free on GitHub Pages at vids231-ui.github.io/malayalam/</dd>
+              </div>
+              <div>
+                <dt>My role</dt>
+                <dd>Product owner. I directed the AI assistant and wrote no code</dd>
+              </div>
+              <div>
+                <dt>Privacy</dt>
+                <dd>Progress stays on the device. Voice recordings never leave the device</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="part">
+            <h3>What I caught</h3>
+            <ul>
+              <li>Phones had no sound, because most phones have no Malayalam speech voice. I had that fixed with 279 pre-recorded audio clips.</li>
+              <li>"hai" was being taught as a Malayalam greeting. I replaced it with നമസ്കാരം and സുഖമാണോ?</li>
+              <li>The AI then over-corrected "school" and "teacher" into old-fashioned പള്ളിക്കൂടം and അധ്യാപികേ. I reverted those to സ്കൂൾ and ടീച്ചറേ, which Kerala kids actually say.</li>
+              <li>A few clips still sound less clear, because computer voices are not perfect.</li>
+            </ul>
+          </div>
+
+          <div class="part">
+            <h3>What I'd do next</h3>
+            <ul>
+              <li>Have a native speaker record the clips.</li>
+              <li>Test with the child and track which chapters she enjoys.</li>
+              <li>Add more everyday conversation chapters.</li>
+            </ul>
+          </div>
+
+          <p class="takeaway">My takeaway: AI builds fast; knowing your user and how people actually talk is still the human's job.</p>
+        </div>
+      </section>
+
       <section class="writing" id="writing" aria-labelledby="writing-heading">
         <h2 id="writing-heading">Writing</h2>
-        <p>I am writing about both projects for LinkedIn and Substack: one piece on running an end-to-end AI job search from my phone, and one on turning bank alert emails into a weekly expense tracker. Both are drafted and not yet published.</p>
+        <p>I am writing about the job search and the weekly expense tracker for LinkedIn and Substack: one piece on running an end-to-end AI job search from my phone, and one on turning bank alert emails into a weekly expense tracker. Both are drafted and not yet published.</p>
       </section>
     </main>
 
