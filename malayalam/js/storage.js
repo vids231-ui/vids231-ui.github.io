@@ -1,5 +1,5 @@
 (function (global) {
-  const KEY = "thatha-talk-progress-v1";
+  const KEY = "thatha-talk-progress-v2";
 
   const empty = () => ({
     playerName: "",
@@ -8,7 +8,6 @@
     stickers: [],
     lastId: null,
     lastScene: 0,
-    seenVoiceNote: false,
   });
 
   function load() {

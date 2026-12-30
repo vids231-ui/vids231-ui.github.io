@@ -1,45 +1,105 @@
 (function (global) {
   const Speech = {
     ready: false,
+    unlocked: false,
+    manifest: {},
     malayalamVoice: null,
     recognition: null,
-    note: "Looking for a Malayalam voice…",
+    player: null,
+    recorder: null,
+    chunks: [],
+    recordingUrl: null,
+    note: "Tap Hear it first to listen. On iPhone, turn off silent mode if you hear nothing.",
   };
 
-  function pickVoice() {
-    const voices = global.speechSynthesis ? global.speechSynthesis.getVoices() : [];
-    const ml = voices.find((v) => /^ml([-_]|$)/i.test(v.lang))
-      || voices.find((v) => /malayalam/i.test(v.name));
-    Speech.malayalamVoice = ml || null;
-    Speech.ready = true;
-    Speech.note = ml
-      ? "Malayalam voice is ready. Tap the speaker to listen."
-      : "No Malayalam voice on this device. Use the big pronunciation letters, and say the words out loud.";
-    return ml;
+  function keyFor(text) {
+    return String(text || "").trim();
   }
 
   Speech.init = function init() {
-    if (!global.speechSynthesis) {
-      Speech.ready = true;
-      Speech.note = "This browser cannot play speech. Use the pronunciation letters and say the words out loud.";
-      return;
+    Speech.player = new Audio();
+    Speech.player.preload = "auto";
+    Speech.player.playsInline = true;
+    fetch("audio/manifest.json")
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data) => {
+        Speech.manifest = data || {};
+        Speech.ready = true;
+        Speech.note = Object.keys(Speech.manifest).length
+          ? "Tap the speaker to hear Malayalam. On iPhone, turn off silent mode if you hear nothing."
+          : "Audio clips are missing. Use the help letters and say the words out loud.";
+        if (typeof Speech.onReady === "function") Speech.onReady();
+      })
+      .catch(() => {
+        Speech.ready = true;
+      });
+
+    if (global.speechSynthesis) {
+      const pick = () => {
+        const voices = global.speechSynthesis.getVoices();
+        Speech.malayalamVoice = voices.find((v) => /^ml([-_]|$)/i.test(v.lang))
+          || voices.find((v) => /malayalam/i.test(v.name))
+          || null;
+      };
+      pick();
+      global.speechSynthesis.addEventListener("voiceschanged", pick);
     }
-    pickVoice();
-    global.speechSynthesis.addEventListener("voiceschanged", () => {
-      pickVoice();
-      if (typeof Speech.onVoices === "function") Speech.onVoices();
+
+    const unlock = () => Speech.unlock();
+    ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+      global.addEventListener(evt, unlock, { once: true, passive: true });
     });
+  };
+
+  Speech.unlock = function unlock() {
+    if (Speech.unlocked) return Promise.resolve(true);
+    const audio = Speech.player || new Audio();
+    audio.muted = false;
+    audio.volume = 1;
+    const silent = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+    audio.src = silent;
+    return audio.play().then(() => {
+      Speech.unlocked = true;
+      audio.pause();
+      return true;
+    }).catch(() => false);
+  };
+
+  Speech.clipUrl = function clipUrl(text) {
+    return Speech.manifest[keyFor(text)] || null;
   };
 
   Speech.speak = function speak(text, opts) {
     const options = opts || {};
+    const rate = options.rate || 1;
     if (!text) return Promise.resolve(false);
+    Speech.stopPlayback();
+    const url = Speech.clipUrl(text);
+    if (url) {
+      const audio = Speech.player;
+      audio.src = url;
+      audio.muted = false;
+      audio.volume = 1;
+      audio.playbackRate = rate;
+      return audio.play().then(() => new Promise((resolve) => {
+        const done = () => {
+          audio.removeEventListener("ended", done);
+          audio.removeEventListener("pause", done);
+          resolve(true);
+        };
+        audio.addEventListener("ended", done);
+        audio.addEventListener("pause", done);
+      })).catch(() => Speech.speakFallback(text, rate));
+    }
+    return Speech.speakFallback(text, rate);
+  };
+
+  Speech.speakFallback = function speakFallback(text, rate) {
     if (!global.speechSynthesis) return Promise.resolve(false);
     global.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "ml-IN";
-    utter.rate = options.rate || 0.86;
-    utter.pitch = options.pitch || 1.05;
+    utter.rate = Math.max(0.6, (rate || 1) * 0.86);
     if (Speech.malayalamVoice) utter.voice = Speech.malayalamVoice;
     return new Promise((resolve) => {
       utter.onend = () => resolve(true);
@@ -48,11 +108,80 @@
     });
   };
 
-  Speech.stop = function stop() {
+  Speech.speakChunks = async function speakChunks(parts, opts) {
+    const options = opts || {};
+    for (const part of parts) {
+      await Speech.speak(part, options);
+      await new Promise((resolve) => setTimeout(resolve, 280));
+    }
+    return true;
+  };
+
+  Speech.stopPlayback = function stopPlayback() {
+    if (Speech.player) {
+      Speech.player.pause();
+      try { Speech.player.currentTime = 0; } catch (err) { /* ignore */ }
+    }
     if (global.speechSynthesis) global.speechSynthesis.cancel();
+  };
+
+  Speech.stop = function stop() {
+    Speech.stopPlayback();
+    Speech.stopRecording();
     if (Speech.recognition) {
       try { Speech.recognition.stop(); } catch (err) { /* ignore */ }
     }
+  };
+
+  Speech.canRecord = function canRecord() {
+    return Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && global.MediaRecorder);
+  };
+
+  Speech.startRecording = async function startRecording() {
+    if (!Speech.canRecord()) return { ok: false, reason: "unsupported" };
+    Speech.stopPlayback();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mime = MediaRecorder.isTypeSupported("audio/mp4")
+      ? "audio/mp4"
+      : (MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "");
+    const recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    Speech.chunks = [];
+    Speech.recorder = recorder;
+    recorder.ondataavailable = (event) => {
+      if (event.data && event.data.size) Speech.chunks.push(event.data);
+    };
+    recorder.start();
+    return { ok: true };
+  };
+
+  Speech.stopRecording = function stopRecording() {
+    return new Promise((resolve) => {
+      const recorder = Speech.recorder;
+      if (!recorder || recorder.state === "inactive") {
+        resolve(Speech.recordingUrl);
+        return;
+      }
+      recorder.onstop = () => {
+        recorder.stream.getTracks().forEach((track) => track.stop());
+        if (Speech.recordingUrl) URL.revokeObjectURL(Speech.recordingUrl);
+        const blob = new Blob(Speech.chunks, { type: recorder.mimeType || "audio/webm" });
+        Speech.recordingUrl = URL.createObjectURL(blob);
+        Speech.recorder = null;
+        resolve(Speech.recordingUrl);
+      };
+      recorder.stop();
+    });
+  };
+
+  Speech.playRecording = function playRecording() {
+    if (!Speech.recordingUrl) return Promise.resolve(false);
+    Speech.stopPlayback();
+    const audio = Speech.player;
+    audio.src = Speech.recordingUrl;
+    audio.playbackRate = 1;
+    audio.muted = false;
+    audio.volume = 1;
+    return audio.play().then(() => true).catch(() => false);
   };
 
   Speech.canListen = function canListen() {
@@ -81,14 +210,8 @@
       };
       rec.onerror = () => finish({ ok: false, reason: "error" });
       rec.onend = () => finish({ ok: false, reason: "ended" });
-      try {
-        rec.start();
-      } catch (err) {
-        finish({ ok: false, reason: "error" });
-      }
-      setTimeout(() => {
-        try { rec.stop(); } catch (err) { /* ignore */ }
-      }, 6000);
+      try { rec.start(); } catch (err) { finish({ ok: false, reason: "error" }); }
+      setTimeout(() => { try { rec.stop(); } catch (err) { /* ignore */ } }, 6000);
     });
   };
 

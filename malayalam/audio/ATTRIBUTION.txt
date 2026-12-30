@@ -1,0 +1,3 @@
+Spoken clips were generated offline with the Piper Malayalam voice ml_IN-arjun-medium.
+Piper: https://github.com/OHF-Voice/piper1-gpl
+Voice model: vits-piper-ml_IN-arjun-medium from the sherpa-onnx tts-models release.
