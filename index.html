@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vidya Gopinath — AI/LLM Operations and Program Leader</title>
+    <meta name="description" content="AI/LLM operations and program leader who directs AI work and quality-checks it before it goes out. Kerala, India.">
+    <meta name="theme-color" content="#4B1D8A">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234B1D8A'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia, serif' font-size='13' fill='%23ffffff'%3EVG%3C/text%3E%3C/svg%3E">
+    <style>
+      :root {
+        --ink: #1a1028;
+        --muted: #3d3450;
+        --paper: #fff7fb;
+        --card: #ffffff;
+        --teal: #0f766e;
+        --teal-deep: #073e48;
+        --teal-soft: #cff7f2;
+        --violet: #6d28d9;
+        --violet-deep: #4b1d8a;
+        --violet-soft: #ede4ff;
+        --coral: #be123c;
+        --coral-deep: #9f1239;
+        --coral-soft: #ffe0e8;
+        --amber: #9a3412;
+        --amber-soft: #ffe7a3;
+        --header-h: 4.4rem;
+        --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--header-h) + 0.6rem);
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 0.75rem;
+        top: -3rem;
+        z-index: 30;
+        padding: 0.5rem 0.75rem;
+        background: var(--violet-deep);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 0.4rem;
+      }
+      .skip-link:focus { top: 0.75rem; }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 247, 251, 0.94);
+        border-bottom: 4px solid var(--violet);
+        backdrop-filter: blur(10px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.9rem;
+      }
+
+      .brand {
+        flex: 0 0 auto;
+        color: var(--violet-deep);
+        font-family: var(--serif);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .section-nav {
+        display: flex;
+        gap: 0.35rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .section-nav::-webkit-scrollbar { display: none; }
+
+      .section-nav a {
+        flex: 0 0 auto;
+        min-height: 2.5rem;
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        font-weight: 800;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav-highlights { color: #7a3e00; background: var(--amber-soft); }
+      .nav-job { color: var(--teal-deep); background: var(--teal-soft); }
+      .nav-expense { color: var(--coral-deep); background: var(--coral-soft); }
+      .nav-writing { color: var(--violet-deep); background: var(--violet-soft); }
+
+      .section-nav a:focus-visible,
+      .brand:focus-visible,
+      .skip-link:focus-visible {
+        outline: 2px solid var(--violet-deep);
+        outline-offset: 2px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #073e48 0%, #4b1d8a 38%, #b4234a 72%, #c2410c 100%);
+        color: #fff;
+        padding: 2.1rem 1rem 2.3rem;
+      }
+
+      .hero-inner,
+      main,
+      .site-footer {
+        max-width: 46rem;
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 0.65rem;
+        padding: 0.18rem 0.6rem;
+        border-radius: 999px;
+        background: transparent;
+        color: #fff;
+        padding-left: 0;
+        padding-right: 0;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3 {
+        font-family: var(--serif);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      h1 {
+        margin: 0 0 0.7rem;
+        color: #fff;
+        font-size: clamp(2.3rem, 9vw, 3.6rem);
+      }
+
+      h2 {
+        margin: 0 0 0.45rem;
+        font-size: clamp(1.7rem, 6vw, 2.25rem);
+      }
+
+      h3 {
+        margin: 0 0 0.4rem;
+        font-size: 1.15rem;
+      }
+
+      .positioning {
+        margin: 0;
+        max-width: 34rem;
+        color: #fff;
+        font-size: 1.08rem;
+      }
+
+      main { padding: 1rem 0.9rem 2rem; }
+
+      .highlights {
+        margin: 0 0 1.1rem;
+        padding: 1rem 0.9rem 0.85rem;
+        background: #fff;
+        border-radius: 1.1rem;
+        box-shadow: 0 10px 24px rgba(75, 29, 138, 0.08);
+      }
+
+      .highlights h2 {
+        margin-bottom: 0.75rem;
+        color: var(--amber);
+        font-size: 1.25rem;
+      }
+
+      .highlight-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .highlight-grid li {
+        margin: 0;
+        padding: 0.7rem 0.8rem;
+        border-radius: 0.8rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .highlight-grid li:nth-child(1) { background: var(--teal-soft); color: var(--teal-deep); }
+      .highlight-grid li:nth-child(2) { background: var(--violet-soft); color: var(--violet-deep); }
+      .highlight-grid li:nth-child(3) { background: var(--coral-soft); color: var(--coral-deep); }
+      .highlight-grid li:nth-child(4) { background: var(--amber-soft); color: #7a3e00; }
+      .highlight-grid li:nth-child(5) { background: #dbeafe; color: #1e3a8a; }
+      .highlight-grid li:nth-child(6) { background: #fce7f3; color: #9d174d; }
+
+      .case-study {
+        margin: 0 0 1.1rem;
+        overflow: hidden;
+        border-radius: 1.2rem;
+        background: #fff;
+        box-shadow: 0 14px 30px rgba(26, 16, 40, 0.08);
+      }
+
+      .case-head {
+        padding: 1.15rem 1rem 1.05rem;
+        color: #fff;
+      }
+
+      #job-search .case-head {
+        background: linear-gradient(135deg, #0f766e, #073e48 55%, #4b1d8a);
+      }
+
+      #expense-tracker .case-head {
+        background: linear-gradient(135deg, #be123c, #9f1239 50%, #9a3412);
+      }
+
+      .case-head h2,
+      .case-head .caption,
+      .case-head .eyebrow { color: #fff; }
+
+      .case-head .caption {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .case-body { padding: 0.9rem 0.85rem 1rem; }
+
+      .part {
+        margin: 0 0 0.75rem;
+        padding: 0.85rem 0.85rem 0.2rem;
+        border-radius: 0.9rem;
+      }
+
+      #job-search .part { background: #f3fffd; }
+      #job-search .part h3 { color: var(--teal-deep); }
+      #expense-tracker .part { background: #fff5f7; }
+      #expense-tracker .part h3 { color: var(--coral-deep); }
+
+      p { margin: 0 0 0.85rem; }
+      ul { margin: 0 0 0.85rem; padding-left: 1.1rem; }
+      li + li { margin-top: 0.4rem; }
+
+      .callouts {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        margin: 0 0 0.85rem;
+      }
+
+      .callout {
+        padding: 0.8rem 0.85rem;
+        border-radius: 0.9rem;
+        color: #fff;
+      }
+
+      .callout strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.85rem;
+        line-height: 1;
+      }
+
+      .callout span {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .callout.teal { background: var(--teal-deep); }
+      .callout.violet { background: var(--violet-deep); }
+      .callout.coral { background: var(--coral-deep); }
+      .callout.amber { background: var(--amber); }
+
+      .results {
+        margin: 0 0 0.7rem;
+      }
+
+      .results > div {
+        padding: 0.55rem 0;
+        border-top: 1px solid rgba(7, 62, 72, 0.12);
+      }
+
+      .results dt {
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--teal-deep);
+      }
+
+      .results dd { margin: 0.1rem 0 0; }
+
+      .takeaway {
+        margin: 0.2rem 0 0.2rem;
+        padding: 0.9rem 0.95rem;
+        background: var(--amber-soft);
+        color: #7a3e00;
+        border-radius: 0.9rem;
+        font-weight: 700;
+      }
+
+      .writing {
+        margin: 0 0 1rem;
+        padding: 1.05rem 1rem 0.3rem;
+        background: linear-gradient(180deg, #ede4ff, #fff);
+        border-radius: 1.1rem;
+        border-top: 6px solid var(--violet);
+      }
+
+      .writing h2 { color: var(--violet-deep); }
+
+      .site-footer {
+        padding: 0 0.9rem 2rem;
+        color: var(--muted);
+      }
+
+      .site-footer p {
+        margin: 0;
+        padding: 0.85rem 0.95rem;
+        background: #fff;
+        border-radius: 0.8rem;
+        border-top: 4px solid var(--coral);
+      }
+
+      @media (min-width: 640px) {
+        .highlight-grid,
+        .callouts { grid-template-columns: repeat(3, 1fr); }
+
+        .header-inner {
+          max-width: 46rem;
+          margin: 0 auto;
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        .hero { padding-left: 1rem; padding-right: 1rem; }
+        main { padding-left: 1rem; padding-right: 1rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top">Vidya Gopinath</a>
+        <nav class="section-nav" aria-label="Sections">
+          <a class="nav-highlights" href="#highlights">Highlights</a>
+          <a class="nav-job" href="#job-search">Job search</a>
+          <a class="nav-expense" href="#expense-tracker">Expense tracker</a>
+          <a class="nav-writing" href="#writing">Writing</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="hero-inner">
+        <p class="eyebrow">Portfolio</p>
+        <h1 id="hero-name">Vidya Gopinath</h1>
+        <p class="positioning">AI/LLM operations and program leader who directs AI work and quality-checks it before it goes out. Kerala, India.</p>
+      </div>
+    </section>
+
+    <main id="main">
+      <section class="highlights" id="highlights" aria-labelledby="highlights-heading">
+        <h2 id="highlights-heading">Highlights</h2>
+        <ul class="highlight-grid">
+          <li>90+ analyst remote team at Innodata AI/LLM practice</li>
+          <li>17+ years content, SEO, editorial and digital marketing</li>
+          <li>BYJU'S, Hirect India and keySkillset</li>
+          <li>Six Sigma Green Belt and Six Sigma White Belt</li>
+          <li>90–95% team productivity and 90% team retention</li>
+          <li>Generative AI workflow and AI fundamentals certifications</li>
+        </ul>
+      </section>
+
+      <section class="case-study" id="job-search" aria-labelledby="job-search-heading">
+        <div class="case-head">
+          <p class="eyebrow">Case study</p>
+          <h2 id="job-search-heading">Case study: AI-assisted job search</h2>
+          <p class="caption">December 2026 · run entirely from my phone</p>
+        </div>
+        <div class="case-body">
+          <div class="part">
+            <h3>Problem</h3>
+            <p>I was looking for my next role in AI operations and related fields, and the same job portals kept showing the same listings, many of them stale or already closed. Tailoring a resume for every role by hand takes hours, and I did not want speed to come at the cost of accuracy.</p>
+          </div>
+
+          <div class="part">
+            <h3>What I set up</h3>
+            <p>I gave an AI assistant my resume and a plain-English brief: search beyond LinkedIn and the usual portals, and bring back roles that were open right now. Then I set the rules it had to follow.</p>
+            <ul>
+              <li>Every posting link had to be opened and confirmed still live; closed or likely ghost listings were dropped.</li>
+              <li>A contact person was listed only when a public source named them. No guessed names.</li>
+              <li>Tailored resumes could only reorder and reword what was already on my resume. No skill or experience I had not mentioned.</li>
+              <li>Nothing was submitted without my explicit approval after I had reviewed the resume and every answer.</li>
+              <li>I signed in through a secure form, so the assistant never saw my password, and sensitive answers went through a private form.</li>
+            </ul>
+          </div>
+
+          <div class="part">
+            <h3>Results</h3>
+            <div class="callouts">
+              <div class="callout teal"><strong>~90</strong><span>minutes, from my phone</span></div>
+              <div class="callout violet"><strong>20</strong><span>roles found, confirmed open</span></div>
+              <div class="callout coral"><strong>20</strong><span>tailored resumes</span></div>
+            </div>
+            <dl class="results">
+              <div>
+                <dt>Time</dt>
+                <dd>About 90 minutes, from my phone</dd>
+              </div>
+              <div>
+                <dt>Roles found</dt>
+                <dd>20 confirmed open: 10 in AI operations, 10 in adjacent content and SEO roles</dd>
+              </div>
+              <div>
+                <dt>First search</dt>
+                <dd>About 35 minutes across company career boards, public LinkedIn listings and employer sites</dd>
+              </div>
+              <div>
+                <dt>Tailored resumes</dt>
+                <dd>20 one-page resumes, each as PDF and editable Word, with dates, titles and metrics unchanged</dd>
+              </div>
+              <div>
+                <dt>Public contacts</dt>
+                <dd>Listed for the 5 of 20 postings that named one</dd>
+              </div>
+              <div>
+                <dt>Follow-up</dt>
+                <dd>A daily 9:00 AM IST roundup of fresh verified roles, set to run for three months</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="part">
+            <h3>What I caught</h3>
+            <ul>
+              <li>On one application, LinkedIn had auto-filled "6 years of Python". The assistant compared it with my resume, refused to submit, and asked me for the correct figure, which was 0.</li>
+              <li>On a screening question I had first answered that I built an AI agent end to end. The assistant noted it was not on my resume and I should be ready to discuss it in an interview. I changed it to the more accurate "co-built or contributed significantly".</li>
+              <li>It flagged a role I had already applied to about a month earlier, so I did not apply twice.</li>
+              <li>Each batch of resumes came with an honest list of what the roles asked for that my resume did not show. That reminded me of real experience I had left off, and 4 resumes were updated with modest, accurate wording.</li>
+              <li>When I could not find clickable links on the results page from my phone, I said so, and all 20 links were moved into the chat.</li>
+            </ul>
+          </div>
+
+          <div class="part">
+            <h3>What I'd do next</h3>
+            <ul>
+              <li>Finish the sources the first search only partly covered, such as Kerala IT park boards and Naukri.</li>
+              <li>Track every application and its outcome in one place, so follow-ups are timely.</li>
+              <li>Write down my guardrails as a reusable checklist before starting any new AI workflow.</li>
+            </ul>
+          </div>
+
+          <p class="takeaway">My takeaway: AI took the repetitive work out of job hunting, but the value came from the checks, not from full automation.</p>
+        </div>
+      </section>
+
+      <section class="case-study" id="expense-tracker" aria-labelledby="expense-heading">
+        <div class="case-head">
+          <p class="eyebrow">Case study</p>
+          <h2 id="expense-heading">Case study: Weekly expense tracker</h2>
+          <p class="caption">December 2026 · set up from my phone</p>
+        </div>
+        <div class="case-body">
+          <div class="part">
+            <h3>Problem</h3>
+            <p>I wanted a clear picture of where my personal spending goes and which habits are easiest to trim. Manual budgeting apps never lasted for me beyond a few days, yet almost every transaction already arrived in my Gmail as a bank or UPI alert.</p>
+          </div>
+
+          <div class="part">
+            <h3>What I set up</h3>
+            <p>I asked an AI assistant to read those alert emails and turn them into a weekly summary. I chose email alerts as the source and agreed the privacy and cleanup rules with it.</p>
+            <ul>
+              <li>Gmail access is read-only. Nothing in my inbox is sent, deleted or changed.</li>
+              <li>Alerts that arrive twice, from a bank and a payment app, are deduplicated.</li>
+              <li>Transfers between my own accounts are excluded so they are not counted as spending.</li>
+              <li>Only the last four digits of any account or card are stored, never full numbers.</li>
+              <li>Everything goes into a local ledger, with notes on which senders and formats were parsed so later runs stay consistent.</li>
+            </ul>
+          </div>
+
+          <div class="part">
+            <h3>Results</h3>
+            <div class="callouts">
+              <div class="callout coral"><strong>~3</strong><span>months of alert emails</span></div>
+              <div class="callout amber"><strong>Mon</strong><span>9:00 AM IST weekly summary</span></div>
+              <div class="callout violet"><strong>Jan 4</strong><span>2027, first summary due</span></div>
+            </div>
+            <ul>
+              <li>A baseline built from about three months of bank, UPI, card and auto-debit alert emails.</li>
+              <li>A weekly summary scheduled for every Monday at 9:00 AM IST, covering the previous Monday to Sunday. The first one is due on January 4, 2027.</li>
+              <li>Each summary is set to compare the week with the week before and my average week, show spending by category and top merchants, flag recurring charges or unusual spikes, suggest two to four ways to cut back, and list unclear payees for me to label.</li>
+            </ul>
+          </div>
+
+          <div class="part">
+            <h3>What I caught</h3>
+            <ul>
+              <li>The tracker only sees what reaches Gmail. Cash spending and accounts that send no email alerts are invisible.</li>
+              <li>Some UPI payee names are vague, so I review them myself to keep categories accurate.</li>
+              <li>A weekly summary creates visibility, not discipline. Acting on it is still up to me.</li>
+            </ul>
+          </div>
+
+          <div class="part">
+            <h3>What I'd do next</h3>
+            <ul>
+              <li>Review the first Monday summaries and correct any categories the tracker got wrong.</li>
+              <li>Label the unclear payees so future runs classify them correctly.</li>
+              <li>Add statement uploads for any account that does not send email alerts.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="writing" id="writing" aria-labelledby="writing-heading">
+        <h2 id="writing-heading">Writing</h2>
+        <p>I am writing about both projects for LinkedIn and Substack: one piece on running an end-to-end AI job search from my phone, and one on turning bank alert emails into a weekly expense tracker. Both are drafted and not yet published.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Vidya Gopinath · Kerala, India</p>
+    </footer>
+  </body>
+</html>
